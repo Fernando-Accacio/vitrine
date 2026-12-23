@@ -54,7 +54,9 @@ jobs:
 
       - name: Install tools
         run: |
-          brew install make dpkg ldid
+          brew unlink openssl@1.1 || true
+          brew install make dpkg ldid || true
+          brew link --overwrite openssl@3 || true
           python3 -m pip install --break-system-packages git+https://github.com/asdfzxcvbn/pyzule-rw.git
 
       # Inputs reach the shell through the environment, never pasted into the script, so a link cannot run code.
